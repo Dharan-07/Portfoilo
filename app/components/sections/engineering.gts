@@ -55,7 +55,11 @@ const Engineering: TOC<EngineeringSignature> = <template>
           </div>
 
           <ul
-            class="flex flex-wrap items-baseline gap-x-7 gap-y-4 lg:col-span-7 lg:col-start-6 lg:pt-1.5"
+            {{! content-start matters: this ul is a direct grid child, so it
+                stretches to the row height set by the taller left column,
+                and the default align-content then spreads the wrapped lines
+                across that height instead of honouring gap-y. }}
+            class="flex flex-wrap content-start items-start gap-x-7 gap-y-4 lg:col-span-7 lg:col-start-6 lg:pt-1.5"
           >
             {{#each group.items as |item|}}
               <li

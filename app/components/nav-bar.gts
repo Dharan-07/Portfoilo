@@ -24,39 +24,50 @@ export default class NavBar extends Component<NavBarSignature> {
     return site.shortName.toUpperCase();
   }
 
-  /** Window listeners and the section observer, torn down by the modifier. */
+  /** Window listeners, torn down by the modifier that installs them. */
   @action
   setup() {
-    const onScroll = () => {
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
       this.scrolled = window.scrollY > 24;
+
+      // Active section = whichever crosses a line 30% down the viewport.
+      // Deliberately positional rather than an IntersectionObserver ratio:
+      // a section taller than about three viewports never reaches a usable
+      // ratio, so Projects and Visuals would never light up.
+      const probe = window.innerHeight * 0.3;
+      let active = '';
+      for (const section of sections) {
+        const element = document.getElementById(section.id);
+        if (!element) continue;
+        const rect = element.getBoundingClientRect();
+        if (rect.top <= probe && rect.bottom > probe) {
+          active = section.id;
+          break;
+        }
+      }
+      this.activeId = active;
+    };
+
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(update);
     };
     const onKeydown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && this.menuOpen) this.setMenu(false);
     };
 
-    onScroll();
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     window.addEventListener('keydown', onKeydown);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) this.activeId = visible.target.id;
-      },
-      { rootMargin: '-20% 0px -65% 0px', threshold: [0.05, 0.3, 0.6] },
-    );
-
-    for (const section of sections) {
-      const el = document.getElementById(section.id);
-      if (el) observer.observe(el);
-    }
-
     return () => {
+      if (frame) cancelAnimationFrame(frame);
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
       window.removeEventListener('keydown', onKeydown);
-      observer.disconnect();
       document.body.style.overflow = '';
     };
   }
@@ -132,12 +143,14 @@ export default class NavBar extends Component<NavBarSignature> {
             {{/each}}
           </ul>
 
+          {{! The status line needs ~270px and crowds the links below xl,
+              where it ran past the gutter. The nav keeps the links there. }}
           <span
             aria-hidden="true"
-            class="bg-hairline mx-7 h-4 w-px shrink-0"
+            class="bg-hairline mx-7 hidden h-4 w-px shrink-0 xl:block"
           ></span>
 
-          <p class="meta flex items-center gap-2 whitespace-nowrap">
+          <p class="meta hidden items-center gap-2 whitespace-nowrap xl:flex">
             <span class="relative flex size-1.5 shrink-0">
               <span
                 class="bg-signal absolute inline-flex size-full animate-ping rounded-full opacity-60"
@@ -193,10 +206,12 @@ export default class NavBar extends Component<NavBarSignature> {
               <li class="border-b border-[rgba(242,240,235,0.09)]">
                 <a
                   href="#{{item.id}}"
-                  class="font-display text-bone flex items-baseline gap-5 py-5 text-[1.75rem] tracking-[-0.02em]"
+                  {{! No plate number here. The nav is five items by design
+                      while the document has six sections, so the index would
+                      read 01-04 then 06. The margin index keeps that job. }}
+                  class="font-display text-bone block py-5 text-[1.75rem] tracking-[-0.02em]"
                   {{on "click" (fn this.setMenu false)}}
                 >
-                  <span class="meta text-steel">{{item.index}}</span>
                   {{item.nav}}
                 </a>
               </li>

@@ -44,7 +44,12 @@
   --text-title--line-height: 1.15;
   --text-section: clamp(2rem, 3.4vw + 1.1rem, 4rem);
   --text-section--line-height: 1.02;
-  --text-display: clamp(2.5rem, 8.2vw + 0.2rem, 8.25rem);
+
+  /* "ENGINEERING SYSTEMS." measures 10.4em in Space Grotesk at this tracking,
+     and the shell caps its content at 1296px — so anything above ~124px wraps
+     on wide screens. Capped at 116px to keep both headline lines unbroken
+     from 768px up; below that it wraps, which is fine on a phone. */
+  --text-display: clamp(2.25rem, 8.6vw - 0.5rem, 7.25rem);
   --text-display--line-height: 0.9;
 
   /* Cinematic easing — slow out, almost no bounce */
@@ -296,9 +301,10 @@
     color: var(--color-bone);
   }
 
+  /* Opaque on purpose: at 94% the nav and page text stayed legible behind
+     the lightbox, and backdrop-filter does not reliably blur ::backdrop. */
   .lightbox::backdrop {
-    background: rgba(5, 5, 5, 0.94);
-    backdrop-filter: blur(4px);
+    background: #050505;
   }
 }
 

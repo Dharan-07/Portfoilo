@@ -24,7 +24,10 @@ const Hero: TOC<HeroSignature> = <template>
     <div aria-hidden="true" class="sensor-field absolute inset-0 -z-10"></div>
 
     <div class="shell flex flex-1 flex-col justify-end pt-28 pb-14 md:pb-20">
-      <h1 id="hero-heading" class="max-w-[18ch]">
+      {{! No max-width here: `ch` would resolve against this element's
+          inherited 16px, not the display size on the spans below, and the
+          wrappers' overflow-hidden would then clip the headline. }}
+      <h1 id="hero-heading">
         <span class="block overflow-hidden pb-[0.06em]">
           <span
             class="hero-line font-display text-display text-bone block font-medium tracking-[-0.035em] uppercase [animation-delay:150ms]"
