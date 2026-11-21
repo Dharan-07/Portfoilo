@@ -1,0 +1,8 @@
+/* Intentionally empty.
+
+   Embroider serves this file as a virtual module (/@embroider/virtual/app.css)
+   that Vite's CSS pipeline never processes, so Tailwind directives placed here
+   are emitted as literal text. The design system lives in ./tailwind.css,
+   which index.html links directly as a real Vite asset.
+
+   This file stays so that CSS shipped by Ember addons still has a home. */

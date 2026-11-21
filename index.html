@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Dharanish A — Backend Engineer &amp; Visual Storyteller</title>
+    <meta name="description" content="Dharanish A is a software developer and backend engineer interested in distributed systems, blockchain infrastructure and AI inference — and in photography and cinematography away from the terminal.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="color-scheme" content="dark">
+    <meta name="author" content="Dharanish A">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Dharanish A — Backend Engineer &amp; Visual Storyteller">
+    <meta property="og:description" content="I build software, explore complex systems, and find stories through a lens.">
+    <meta property="og:site_name" content="Dharanish A">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dharanish A — Backend Engineer &amp; Visual Storyteller">
+    <meta name="twitter:description" content="I build software, explore complex systems, and find stories through a lens.">
+
+    {{content-for "head"}}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..600&family=JetBrains+Mono:wght@400..500&family=Space+Grotesk:wght@400..600&display=swap">
+
+    <link integrity="" rel="stylesheet" href="/@embroider/virtual/vendor.css">
+    <link integrity="" rel="stylesheet" href="/@embroider/virtual/app.css">
+    <link rel="stylesheet" href="/app/styles/tailwind.css">
+
+    {{content-for "head-footer"}}
+  </head>
+  <body>
+    {{content-for "body"}}
+
+    <noscript>
+      <div style="padding:3rem 1.5rem;font-family:system-ui,sans-serif;color:#f2f0eb;background:#0a0a0a">
+        <h1 style="font-size:1.5rem;margin:0 0 .75rem">Dharanish A</h1>
+        <p style="color:#929292;margin:0 0 1rem;max-width:42ch;line-height:1.6">
+          Software developer and backend engineer. This site needs JavaScript to render.
+        </p>
+        <p style="margin:0">
+          <a href="https://github.com/Dharan-07" style="color:#648cff">GitHub</a> &nbsp;
+          <a href="https://linkedin.com/in/0702dharanish" style="color:#648cff">LinkedIn</a>
+        </p>
+      </div>
+    </noscript>
+
+    <script src="/@embroider/virtual/vendor.js"></script>
+    <script type="module">
+      import Application from './app/app';
+      import environment from './app/config/environment';
+
+      Application.create(environment.APP);
+    </script>
+
+    {{content-for "body-footer"}}
+  </body>
+</html>

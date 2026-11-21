@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+/* Tailwind's auto-detection does not know about .gts/.gjs, so scan explicitly.
+   Paths are relative to this file (app/styles/). */
+@source "../**/*.{gts,gjs,hbs,ts,js}";
+@source "../../index.html";
+
+/* ---------------------------------------------------------------------------
+   Design system — "Contact Sheet / Spec Sheet"
+   A photographer's contact sheet and an engineering spec sheet share a form:
+   an indexed grid with technical metadata in the margins. Two typographic
+   registers mark the two halves of the identity — technical and cinematic.
+--------------------------------------------------------------------------- */
+
+@theme {
+  /* Core palette. Dark only; there is no light register for this site. */
+  --color-ink: #0a0a0a;
+  --color-surface: #121212;
+  --color-raise: #181818;
+  --color-bone: #f2f0eb;
+  --color-ash: #929292;
+  --color-smoke: #6a6a6a;
+  --color-steel: #3d3d3d;
+  --color-signal: #648cff;
+  --color-hairline: rgba(242, 240, 235, 0.09);
+  --color-hairline-strong: rgba(242, 240, 235, 0.18);
+
+  /* Typeface roles. Loaded in index.html. */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-editorial: "Instrument Serif", ui-serif, Georgia, serif;
+
+  /* Modular type scale, perfect fourth (1.333) with fluid display steps */
+  --text-meta: 0.6875rem;
+  --text-meta--line-height: 1.45;
+  --text-micro: 0.8125rem;
+  --text-micro--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.7;
+  --text-lede: clamp(1.0625rem, 0.4vw + 0.95rem, 1.3125rem);
+  --text-lede--line-height: 1.6;
+  --text-title: clamp(1.5rem, 1.4vw + 1.1rem, 2.25rem);
+  --text-title--line-height: 1.15;
+  --text-section: clamp(2rem, 3.4vw + 1.1rem, 4rem);
+  --text-section--line-height: 1.02;
+  --text-display: clamp(2.5rem, 8.2vw + 0.2rem, 8.25rem);
+  --text-display--line-height: 0.9;
+
+  /* Cinematic easing — slow out, almost no bounce */
+  --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: var(--color-hairline);
+  }
+
+  html {
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    min-height: 100dvh;
+  }
+
+  /* Keyboard focus must stay visible everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: #050505;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Page shell. One gutter value, used everywhere, so sections align. */
+  .shell {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 90rem;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .shell {
+      padding-inline: 3rem;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .shell {
+      padding-inline: 4.5rem;
+    }
+  }
+
+  /* Marginalia grid: metadata hangs in a narrow left column, content fills
+     the rest. Collapses to a single column below the lg breakpoint. */
+  .margins {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  @media (min-width: 64rem) {
+    .margins {
+      grid-template-columns: 9rem 1fr;
+      column-gap: 4rem;
+    }
+  }
+
+  .meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    line-height: 1.45;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-smoke);
+  }
+}
+
+@utility sensor-field {
+  /* Camera sensor read as data grid: two dot lattices at different pitches,
+     masked to a vignette so the field falls off toward the frame edge. */
+  background-image:
+    radial-gradient(
+      circle at center,
+      rgba(242, 240, 235, 0.085) 0.5px,
+      transparent 0.5px
+    ),
+    radial-gradient(
+      circle at center,
+      rgba(100, 140, 255, 0.07) 0.5px,
+      transparent 0.5px
+    );
+  background-size:
+    22px 22px,
+    88px 88px;
+  background-position:
+    0 0,
+    11px 11px;
+  mask-image: radial-gradient(
+    ellipse 85% 70% at 62% 42%,
+    #000 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    transparent 78%
+  );
+}
+
+@utility film-grain {
+  /* 3% grain over the whole page is the one unifying cinematic treatment. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.42'/%3E%3C/svg%3E");
+}
+
+@utility hairline-t {
+  border-top: 1px solid var(--color-hairline);
+}
+
+@utility frame-dots {
+  /* The dot lattice inside an empty frame placeholder. */
+  background-image: radial-gradient(
+    circle at center,
+    rgba(242, 240, 235, 0.09) 0.5px,
+    transparent 0.5px
+  );
+  background-size: 14px 14px;
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 45%,
+    #000 0%,
+    transparent 75%
+  );
+}
+
+/* ---------------------------------------------------------------------------
+   Motion. Framer Motion is React-only, so this is all CSS driven by a small
+   IntersectionObserver modifier (app/modifiers/reveal.ts) that adds
+   `.is-visible`. The app is an SPA — nothing renders without JS — so hiding
+   un-revealed content in CSS cannot strand readable markup.
+--------------------------------------------------------------------------- */
+
+@layer components {
+  [data-reveal] {
+    opacity: 0;
+    transition:
+      opacity 0.95s var(--ease-cinema),
+      transform 0.95s var(--ease-cinema);
+  }
+
+  [data-reveal="lift"] {
+    transform: translateY(14px);
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* One orchestrated page-load sequence, staged with animation-delay inline.
+     Everything after it is opacity-only. */
+  @keyframes line-rise {
+    from {
+      transform: translateY(110%);
+    }
+
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Holds at the bottom before repeating, standing in for repeatDelay. */
+  @keyframes scroll-cue {
+    0% {
+      transform: translateY(-100%);
+    }
+
+    84% {
+      transform: translateY(233%);
+    }
+
+    100% {
+      transform: translateY(233%);
+    }
+  }
+
+  .hero-line {
+    animation: line-rise 1.15s var(--ease-cinema) both;
+  }
+
+  .hero-fade {
+    animation: fade-up 1s var(--ease-cinema) both;
+  }
+
+  .scroll-cue {
+    animation: scroll-cue 2.6s ease-in-out infinite;
+  }
+
+  /* Disclosure: 0fr -> 1fr animates to content height without measuring it. */
+  .disclosure {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s var(--ease-cinema);
+  }
+
+  .disclosure[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+
+  .disclosure > * {
+    overflow: hidden;
+  }
+
+  /* Native <dialog> replaces the Radix lightbox: focus trap, Escape and
+     inertness come from the platform. */
+  .lightbox {
+    max-width: 100vw;
+    max-height: 100dvh;
+    width: 100vw;
+    height: 100dvh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-bone);
+  }
+
+  .lightbox::backdrop {
+    background: rgba(5, 5, 5, 0.94);
+    backdrop-filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .scroll-cue {
+    animation: none;
+  }
+}
