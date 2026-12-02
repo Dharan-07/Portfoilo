@@ -6,7 +6,7 @@ export interface SiteFooterSignature {
 }
 
 const SiteFooter: TOC<SiteFooterSignature> = <template>
-  <footer class="hairline-t" ...attributes>
+  <footer class="hairline-t relative z-10" ...attributes>
     <div
       class="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-8"
     >

@@ -841,7 +841,7 @@ export default class AdminTemplate extends Component {
   }
 
   <template>
-    <div class="min-h-screen bg-[#ece6df] text-[#142220]">
+    <div class="relative z-10 min-h-screen text-[#142220]">
       {{#if this.auth.isAuthenticated}}
         {{! Admin Header }}
         <header class="border-b border-cream/15 bg-header text-cream shadow-sm">

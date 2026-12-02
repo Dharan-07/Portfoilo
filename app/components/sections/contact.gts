@@ -1,5 +1,6 @@
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
+import AsciiScene from 'dharanish-portfolio/components/ascii-scene';
 import { IconArrowUpRight } from 'dharanish-portfolio/components/icons';
 import reveal from 'dharanish-portfolio/modifiers/reveal';
 import type PortfolioDataService from 'dharanish-portfolio/services/portfolio-data';
@@ -82,7 +83,7 @@ export default class Contact extends Component<ContactSignature> {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      class="hairline-t scroll-mt-24 py-28 md:py-40"
+      class="hairline-t relative z-10 scroll-mt-24 py-28 md:py-40"
       ...attributes
     >
       <div class="shell">
@@ -95,19 +96,41 @@ export default class Contact extends Component<ContactSignature> {
           </div>
 
           <div class="min-w-0">
-            <div data-reveal {{reveal}}>
-              <h2
-                id="contact-heading"
-                class="font-editorial text-bone max-w-[20ch] text-[clamp(2.25rem,6vw+0.5rem,5.5rem)] leading-[0.98] tracking-[-0.015em] italic"
-              >
-                {{this.contactHeading}}
-              </h2>
-            </div>
+            <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+              <div class="lg:col-span-8">
+                <div data-reveal {{reveal}}>
+                  <h2
+                    id="contact-heading"
+                    class="font-editorial text-bone max-w-[20ch] text-[clamp(2.25rem,6vw+0.5rem,5.5rem)] leading-[0.98] tracking-[-0.015em] italic"
+                  >
+                    {{this.contactHeading}}
+                  </h2>
+                </div>
 
-            <div data-reveal {{reveal delay=80}}>
-              <p class="text-lede text-ash mt-9 max-w-[46ch]">
-                {{this.contactNote}}
-              </p>
+                <div data-reveal {{reveal delay=80}}>
+                  <p class="text-lede text-ash mt-9 max-w-[46ch]">
+                    {{this.contactNote}}
+                  </p>
+                </div>
+              </div>
+
+              <div
+                data-reveal
+                {{reveal delay=140}}
+                class="hidden lg:col-span-4 lg:flex lg:flex-col lg:items-end"
+              >
+                <div
+                  class="relative w-full max-w-[17rem] border border-[rgba(20,34,32,0.14)] bg-[#e2dbd2]/55 p-3"
+                >
+                  <AsciiScene @variant="spec" class="h-44 w-full" />
+                  <div
+                    class="mt-2 flex items-center justify-between border-t border-[rgba(20,34,32,0.12)] pt-2"
+                  >
+                    <span class="meta text-[10px]">FIG 06 // EARTH</span>
+                    <span class="meta text-signal text-[10px]">23.5&deg;</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <ul class="mt-16 flex flex-col md:mt-20">

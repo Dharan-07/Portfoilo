@@ -28,7 +28,7 @@ export default modifier(
           }
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.06, rootMargin: '0px 0px -32px 0px' },
     );
 
     observer.observe(element);

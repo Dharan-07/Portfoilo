@@ -28,7 +28,7 @@ export default class Hero extends Component<HeroSignature> {
       {{! Background subtle lattice overlay }}
       <div
         aria-hidden="true"
-        class="sensor-field pointer-events-none absolute inset-0 -z-10 opacity-30"
+        class="sensor-field pointer-events-none absolute inset-0 z-0 opacity-30"
       ></div>
 
       {{! Main Content Container }}

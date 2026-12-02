@@ -21,7 +21,7 @@ const SectionShell: TOC<SectionShellSignature> = <template>
   <section
     id={{@id}}
     aria-labelledby="{{@id}}-heading"
-    class="hairline-t scroll-mt-24 py-24 md:py-36"
+    class="hairline-t relative z-10 scroll-mt-24 py-24 md:py-36"
     ...attributes
   >
     <div class="shell">
