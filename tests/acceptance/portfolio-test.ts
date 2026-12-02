@@ -93,11 +93,12 @@ module('Acceptance | portfolio', function (hooks) {
   test('gallery placeholders are labelled as empty, not as real work', async function (assert) {
     await visit('/');
 
+    const emptyFrames = frames.filter((f) => !f.src);
     const placeholders = findAll('#visuals [role="img"]');
     assert.strictEqual(
       placeholders.length,
-      frames.length,
-      'every frame is still a placeholder',
+      emptyFrames.length,
+      'every empty frame is still a placeholder',
     );
 
     for (const el of placeholders) {
@@ -155,16 +156,17 @@ module('Acceptance | portfolio', function (hooks) {
     await click('#visuals ul li:first-child button');
     assert.dom('dialog.lightbox').hasAttribute('open', '', 'lightbox opened');
 
+    const total = String(frames.length).padStart(2, '0');
     const first = frames[0]!;
     assert.dom('dialog.lightbox').containsText(first.caption);
-    assert.dom('dialog.lightbox').containsText('01 / 12');
+    assert.dom('dialog.lightbox').containsText(`01 / ${total}`);
 
     await click('dialog.lightbox button[aria-label="Next frame"]');
-    assert.dom('dialog.lightbox').containsText('02 / 12');
+    assert.dom('dialog.lightbox').containsText(`02 / ${total}`);
     assert.dom('dialog.lightbox').containsText(frames[1]!.caption);
 
     await click('dialog.lightbox button[aria-label="Previous frame"]');
-    assert.dom('dialog.lightbox').containsText('01 / 12');
+    assert.dom('dialog.lightbox').containsText(`01 / ${total}`);
 
     await click('dialog.lightbox button[aria-label="Close frame"]');
     assert
@@ -197,13 +199,26 @@ module('Acceptance | portfolio', function (hooks) {
     const styles = getComputedStyle(document.body);
     assert.strictEqual(
       styles.backgroundColor,
-      'rgb(10, 10, 10)',
-      'ink background token applied',
+      'rgb(236, 230, 223)',
+      'body background token applied (#ece6df)',
     );
     assert.strictEqual(
       styles.color,
-      'rgb(242, 240, 235)',
-      'bone text token applied',
+      'rgb(20, 34, 32)',
+      'body text token applied',
+    );
+
+    const header = find('header')!;
+    const headerStyles = getComputedStyle(header);
+    assert.strictEqual(
+      headerStyles.backgroundColor,
+      'rgb(113, 5, 8)',
+      'header background applied (#710508)',
+    );
+    assert.notStrictEqual(
+      headerStyles.backgroundColor,
+      styles.backgroundColor,
+      'header background and body background are distinctly different',
     );
 
     const heading = find('#engineering-heading')!;
@@ -217,5 +232,40 @@ module('Acceptance | portfolio', function (hooks) {
       getComputedStyle(cinematic).fontFamily.includes('Instrument Serif'),
       'cinematic register uses Instrument Serif',
     );
+  });
+
+  test('admin dashboard authentication and tab navigation', async function (assert) {
+    await visit('/admin');
+
+    assert
+      .dom('[data-admin-login]')
+      .exists('Custom admin login component is mounted');
+    assert.dom('#admin-email').exists('Admin email field is present');
+    assert.dom('#admin-password').exists('Admin password field is present');
+
+    // Simulate authenticated admin session
+    sessionStorage.setItem('dharanish_admin_auth', 'true');
+    await visit('/');
+    await visit('/admin');
+
+    assert
+      .dom('header')
+      .containsText('ADMIN DASHBOARD', 'unlocks admin dashboard');
+    assert
+      .dom('h2')
+      .containsText('Project Work', 'defaults to projects manager tab');
+
+    // Tab switching
+    await click('nav button:nth-of-type(2)');
+    assert
+      .dom('h2')
+      .containsText('Visual Gallery Frames', 'switches to gallery tab');
+
+    await click('nav button:nth-of-type(4)');
+    assert
+      .dom('h2')
+      .containsText('Site Profile & Metadata', 'switches to site profile tab');
+
+    sessionStorage.removeItem('dharanish_admin_auth');
   });
 });

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap');
+      .title-tech { font-family: 'Space Grotesk', sans-serif; font-size: 64px; font-weight: 700; fill: #142220; letter-spacing: -0.02em; }
+      .title-cine { font-family: 'Instrument Serif', Georgia, serif; font-size: 58px; font-style: italic; fill: #710508; }
+      .meta { font-family: 'JetBrains Mono', monospace; font-size: 13px; fill: #5f706e; letter-spacing: 0.16em; text-transform: uppercase; }
+      .lede { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 400; fill: #475a57; }
+    </style>
+    <!-- Sensor lattice pattern -->
+    <pattern id="sensor" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.8" fill="rgba(20,34,32,0.08)"/>
+      <circle cx="24" cy="24" r="0.6" fill="rgba(113,5,8,0.12)"/>
+    </pattern>
+  </defs>
+
+  <!-- Background (Body: #ece6df) -->
+  <rect width="1200" height="630" fill="#ece6df"/>
+  <rect width="1200" height="630" fill="url(#sensor)"/>
+
+  <!-- Distinct Header Bar (#710508) -->
+  <rect x="0" y="0" width="1200" height="76" fill="#710508"/>
+  <line x1="0" y1="76" x2="1200" y2="76" stroke="rgba(236,230,223,0.18)" stroke-width="1.5"/>
+  <text x="64" y="47" class="meta" fill="#ece6df">00 / SPEC SHEET</text>
+  <text x="360" y="47" class="meta" fill="#ece6df">DHARANISH A</text>
+  <text x="760" y="47" class="meta" fill="#ece6df">SYSTEMS &amp; CINEMATIC VISUALS</text>
+  <text x="1136" y="47" class="meta" fill="#ece6df" text-anchor="end">INDEX 2026</text>
+
+  <!-- Left Marginalia Index -->
+  <line x1="220" y1="76" x2="220" y2="590" stroke="rgba(20,34,32,0.12)" stroke-width="1"/>
+  <text x="64" y="150" class="meta">REGISTER</text>
+  <text x="64" y="174" class="meta" fill="#710508">01 // BACKEND</text>
+  <text x="64" y="198" class="meta" fill="#710508">02 // DISTRIBUTED</text>
+  <text x="64" y="222" class="meta" fill="#710508">03 // VISUALS</text>
+
+  <!-- Camera / Frame Crosshair marks in Bordo -->
+  <path d="M256 126 V118 H264" fill="none" stroke="#710508" stroke-width="2"/>
+  <path d="M1124 118 H1132 V126" fill="none" stroke="#710508" stroke-width="2"/>
+  <path d="M256 546 V554 H264" fill="none" stroke="#710508" stroke-width="2"/>
+  <path d="M1124 554 H1132 V546" fill="none" stroke="#710508" stroke-width="2"/>
+
+  <!-- Main Headline Block -->
+  <text x="256" y="230" class="title-tech">ENGINEERING SYSTEMS.</text>
+  <text x="256" y="306" class="title-cine">Capturing perspectives.</text>
+
+  <!-- Statement -->
+  <text x="256" y="380" class="lede">Software developer and backend engineer interested in distributed</text>
+  <text x="256" y="416" class="lede">systems, blockchain infrastructure, and visual storytelling.</text>
+
+  <!-- Footer Info inside frame -->
+  <line x1="220" y1="510" x2="1160" y2="510" stroke="rgba(20,34,32,0.12)" stroke-width="1"/>
+  <circle cx="262" cy="548" r="4" fill="#710508"/>
+  <text x="280" y="552" class="meta" fill="#142220">OPEN TO BACKEND &amp; SYSTEMS ROLES</text>
+  <text x="1136" y="552" class="meta" text-anchor="end">GITHUB: DHARAN-07</text>
+</svg>

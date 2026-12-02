@@ -11,7 +11,6 @@
     "./*": "./app/*"
   },
   "directories": {
-    "doc": "doc",
     "test": "tests"
   },
   "scripts": {
@@ -27,6 +26,13 @@
     "lint:js": "eslint . --cache",
     "lint:js:fix": "eslint . --fix",
     "lint:types": "ember-tsc --noEmit",
+    "prisma:generate": "prisma generate --config backend/prisma.config.ts",
+    "prisma:push": "prisma db push --config backend/prisma.config.ts",
+    "prisma:migrate": "prisma migrate dev --config backend/prisma.config.ts",
+    "prisma:studio": "prisma studio --config backend/prisma.config.ts",
+    "prisma:seed": "node backend/scripts/seed.mjs",
+    "server": "node backend/server.mjs",
+    "server:dev": "node --watch backend/server.mjs",
     "start": "vite",
     "test": "vite build --mode development && testem ci --port 0"
   },
@@ -38,7 +44,6 @@
     "@babel/runtime": "^7.29.13",
     "@ember/app-tsconfig": "^2.1.0",
     "@ember/optional-features": "^3.0.0",
-    "@ember/string": "^4.0.1",
     "@ember/test-helpers": "^5.8.0",
     "@ember/test-waiters": "^4.1.2",
     "@embroider/compat": "^4.1.28",
@@ -55,8 +60,8 @@
     "@glint/tsserver-plugin": "^2.7.16",
     "@rollup/plugin-babel": "^7.1.0",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/pg": "^8.23.1",
     "@types/qunit": "^2.19.14",
-    "@types/rsvp": "^4.0.9",
     "babel-plugin-ember-template-compilation": "^4.0.1",
     "concurrently": "^9.2.5",
     "decorator-transforms": "^2.4.0",
@@ -79,6 +84,7 @@
     "globals": "^16.5.0",
     "prettier": "^3.9.10",
     "prettier-plugin-ember-template-tag": "^2.1.8",
+    "prisma": "^7.10.1",
     "qunit": "^2.26.0",
     "qunit-dom": "^3.6.0",
     "stylelint": "^17.16.0",
@@ -94,5 +100,13 @@
   },
   "ember": {
     "edition": "octane"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@supabase/supabase-js": "^2.119.2",
+    "@types/three": "^0.187.0",
+    "pg": "^8.23.1",
+    "three": "^0.187.0"
   }
 }

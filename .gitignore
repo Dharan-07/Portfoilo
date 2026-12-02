@@ -7,7 +7,11 @@
 
 # misc
 *.local
+.env
+.env.*
+!.env.example
 /.pnp*
+.eslintcache
 /.eslintcache
 /coverage/
 /npm-debug.log*

@@ -4,6 +4,7 @@ import { babel } from '@rollup/plugin-babel';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  envPrefix: ['VITE_', 'SUPABASE_', 'API_'],
   plugins: [
     classicEmberSupport(),
     ember(),

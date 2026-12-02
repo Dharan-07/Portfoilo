@@ -1,0 +1,104 @@
+// This is your Prisma schema file for Dharanish Portfolio
+// Learn more in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model AdminUser {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  name         String?  @default("Dharanish A")
+  role         String?  @default("admin")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("admin_users")
+}
+
+model Project {
+  id        String   @id
+  plate     String
+  title     String
+  summary   String
+  status    String
+  year      String
+  stack     String[] @default([])
+  repo      String?  @default("")
+  image     String?  @default("")
+  caseStudy String?  @default("") @map("case_study")
+  featured  Boolean? @default(false)
+  hue       Int?     @default(210)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("projects")
+}
+
+model GalleryFrame {
+  id        String   @id
+  frame     String
+  caption   String
+  category  String
+  aspect    String
+  src       String?  @default("")
+  alt       String?  @default("")
+  hue       Int?     @default(210)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("gallery_frames")
+}
+
+model ExploringEntry {
+  id        Int      @id @default(autoincrement())
+  topic     String
+  note      String
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("exploring_entries")
+}
+
+model SiteSetting {
+  id                String   @id @default("main")
+  name              String
+  role              String
+  tagline           String
+  headlineTechnical String   @map("headline_technical")
+  headlineCinematic String   @map("headline_cinematic")
+  statement         String
+  availability      String
+  email             String?  @default("")
+  github            String?  @default("")
+  linkedin          String?  @default("")
+  aboutGreeting     String?  @default("") @map("about_greeting")
+  aboutPortraitSrc  String?  @default("") @map("about_portrait_src")
+  aboutStory        String?  @default("") @map("about_story")
+  aboutExperience   String?  @default("") @map("about_experience")
+  aboutStudies              String?  @default("") @map("about_studies")
+  aboutFocus                String?  @default("") @map("about_focus")
+  aboutTools                String?  @default("") @map("about_tools")
+  contactHeading            String?  @default("") @map("contact_heading")
+  contactNote               String?  @default("") @map("contact_note")
+  engineeringHeading        String?  @default("") @map("engineering_heading")
+  engineeringLede           String?  @default("") @map("engineering_lede")
+  engineeringLabelFilter    String?  @default("") @map("engineering_label_filter")
+  engineeringLabelWorked    String?  @default("") @map("engineering_label_worked")
+  engineeringLabelExploring String?  @default("") @map("engineering_label_exploring")
+  resumeUrl                 String?  @default("") @map("resume_url")
+  updatedAt                 DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("site_settings")
+}
+
+model InterestGroup {
+  id        String   @id
+  title     String
+  note      String
+  items     Json     @default("[]")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("interest_groups")
+}

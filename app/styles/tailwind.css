@@ -13,17 +13,21 @@
 --------------------------------------------------------------------------- */
 
 @theme {
-  /* Core palette. Dark only; there is no light register for this site. */
-  --color-ink: #0a0a0a;
-  --color-surface: #121212;
-  --color-raise: #181818;
-  --color-bone: #f2f0eb;
-  --color-ash: #929292;
-  --color-smoke: #6a6a6a;
-  --color-steel: #3d3d3d;
-  --color-signal: #648cff;
-  --color-hairline: rgba(242, 240, 235, 0.09);
-  --color-hairline-strong: rgba(242, 240, 235, 0.18);
+  /* Core palette — Header: #710508, Body: #ece6df, Deep green: #0f3d3a */
+  --color-ink: #ece6df;
+  --color-surface: #e2dbd2;
+  --color-raise: #d8d0c6;
+  --color-header: #710508;
+  --color-bordo: #710508;
+  --color-green: #0f3d3a;
+  --color-cream: #ece6df;
+  --color-bone: #142220;
+  --color-ash: #475a57;
+  --color-smoke: #5f706e;
+  --color-steel: #8e9e9c;
+  --color-signal: #710508;
+  --color-hairline: rgba(20, 34, 32, 0.12);
+  --color-hairline-strong: rgba(20, 34, 32, 0.24);
 
   /* Typeface roles. Loaded in index.html. */
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
@@ -58,7 +62,7 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   * {
@@ -87,7 +91,7 @@
 
   ::selection {
     background: var(--color-signal);
-    color: #050505;
+    color: #ece6df;
   }
 
   h1,

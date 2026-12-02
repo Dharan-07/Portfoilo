@@ -3,25 +3,35 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { on } from '@ember/modifier';
 import { fn } from '@ember/helper';
+import { service } from '@ember/service';
 import { eq } from 'ember-truth-helpers';
-import { IconMenu, IconX } from 'dharanish-portfolio/components/icons';
+import {
+  IconMenu,
+  IconX,
+  IconSparkle,
+} from 'dharanish-portfolio/components/icons';
 import onInsert from 'dharanish-portfolio/modifiers/on-insert';
-import { navSections, sections, site } from 'dharanish-portfolio/data/site';
+import { navSections, sections } from 'dharanish-portfolio/data/site';
+import type PortfolioDataService from 'dharanish-portfolio/services/portfolio-data';
 
 export interface NavBarSignature {
   Element: HTMLElement;
 }
 
 export default class NavBar extends Component<NavBarSignature> {
+  @service declare portfolioData: PortfolioDataService;
   @tracked scrolled = false;
   @tracked activeId = '';
   @tracked menuOpen = false;
 
   navSections = navSections;
-  site = site;
+
+  get site() {
+    return this.portfolioData.site;
+  }
 
   get brand(): string {
-    return site.shortName.toUpperCase();
+    return this.site.shortName.toUpperCase();
   }
 
   /** Window listeners, torn down by the modifier that installs them. */
@@ -96,25 +106,19 @@ export default class NavBar extends Component<NavBarSignature> {
 
   <template>
     <header
-      class="fixed inset-x-0 top-0 z-60 transition-colors duration-500
-        {{if
-          this.scrolled
-          'border-b border-[rgba(242,240,235,0.09)] bg-[rgba(10,10,10,0.72)] backdrop-blur-xl'
-          'border-b border-transparent'
-        }}"
+      class="fixed inset-x-0 top-0 z-60 border-b border-cream/15 bg-header text-cream shadow-md shadow-black/25 transition-all duration-500
+        {{if this.scrolled 'bg-header/95 backdrop-blur-xl' 'bg-header'}}"
       {{onInsert this.setup}}
       ...attributes
     >
       <div class="shell flex h-16 items-center justify-between gap-6 md:h-20">
-        <a
-          href="#top"
-          class="font-display text-micro group flex items-baseline gap-2.5 tracking-[0.1em] whitespace-nowrap"
-        >
-          <span class="text-bone">{{this.site.initial}}</span>
-          <span aria-hidden="true" class="text-steel">/</span>
+        <a href="#top" class="group flex items-center gap-2 whitespace-nowrap">
+          <IconSparkle class="size-4.5 text-[#e5a93b]" />
           <span
-            class="text-ash group-hover:text-bone transition-colors duration-300"
-          >{{this.brand}}</span>
+            class="font-editorial text-xl font-normal tracking-wide text-cream transition-colors duration-300 group-hover:text-[#e5a93b]"
+          >
+            {{this.site.name}}
+          </span>
         </a>
 
         <nav aria-label="Sections" class="hidden items-center md:flex">
@@ -127,15 +131,15 @@ export default class NavBar extends Component<NavBarSignature> {
                   class="text-micro relative py-1 transition-colors duration-300
                     {{if
                       (eq this.activeId item.id)
-                      'text-bone'
-                      'text-ash hover:text-bone'
+                      'text-cream font-medium'
+                      'text-cream/75 hover:text-cream'
                     }}"
                 >
                   {{item.nav}}
                   {{#if (eq this.activeId item.id)}}
                     <span
                       aria-hidden="true"
-                      class="bg-signal absolute -bottom-0.5 left-0 h-px w-full"
+                      class="bg-cream absolute -bottom-0.5 left-0 h-px w-full"
                     ></span>
                   {{/if}}
                 </a>
@@ -143,31 +147,19 @@ export default class NavBar extends Component<NavBarSignature> {
             {{/each}}
           </ul>
 
-          {{! The status line needs ~270px and crowds the links below xl,
-              where it ran past the gutter. The nav keeps the links there. }}
-          <span
-            aria-hidden="true"
-            class="bg-hairline mx-7 hidden h-4 w-px shrink-0 xl:block"
-          ></span>
-
-          <p class="meta hidden items-center gap-2 whitespace-nowrap xl:flex">
-            <span class="relative flex size-1.5 shrink-0">
-              <span
-                class="bg-signal absolute inline-flex size-full animate-ping rounded-full opacity-60"
-              ></span>
-              <span
-                class="bg-signal relative inline-flex size-1.5 rounded-full"
-              ></span>
-            </span>
-            <span class="text-ash normal-case">{{this.site.availability}}</span>
-          </p>
+          <a
+            href="#contact"
+            class="ml-6 rounded-full bg-[#e5a93b] px-4 py-1.5 font-mono text-xs font-semibold text-[#142220] shadow-sm transition-all duration-300 hover:scale-105 hover:bg-[#f5dabf]"
+          >
+            Get in touch!
+          </a>
         </nav>
 
         <button
           type="button"
           aria-label="Open menu"
           aria-expanded={{if this.menuOpen "true" "false"}}
-          class="text-ash hover:text-bone -mr-2 cursor-pointer p-2 transition-colors md:hidden"
+          class="text-cream/80 hover:text-cream -mr-2 cursor-pointer p-2 transition-colors md:hidden"
           {{onInsert this.registerTrigger}}
           {{on "click" (fn this.setMenu true)}}
         >
@@ -181,10 +173,10 @@ export default class NavBar extends Component<NavBarSignature> {
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        class="bg-ink fixed inset-0 z-80 md:hidden"
+        class="bg-header text-cream fixed inset-0 z-80 md:hidden"
       >
         <div class="shell flex h-16 items-center justify-between">
-          <span class="font-display text-micro text-ash tracking-[0.1em]">
+          <span class="font-display text-micro text-cream/80 tracking-[0.1em]">
             {{this.site.initial}}
             /
             {{this.brand}}
@@ -192,7 +184,7 @@ export default class NavBar extends Component<NavBarSignature> {
           <button
             type="button"
             aria-label="Close menu"
-            class="text-ash hover:text-bone -mr-2 cursor-pointer p-2 transition-colors"
+            class="text-cream/80 hover:text-cream -mr-2 cursor-pointer p-2 transition-colors"
             {{onInsert this.focusOnOpen}}
             {{on "click" (fn this.setMenu false)}}
           >
@@ -203,13 +195,10 @@ export default class NavBar extends Component<NavBarSignature> {
         <nav aria-label="Menu sections" class="shell mt-16">
           <ul class="flex flex-col">
             {{#each this.navSections as |item|}}
-              <li class="border-b border-[rgba(242,240,235,0.09)]">
+              <li class="border-b border-cream/15">
                 <a
                   href="#{{item.id}}"
-                  {{! No plate number here. The nav is five items by design
-                      while the document has six sections, so the index would
-                      read 01-04 then 06. The margin index keeps that job. }}
-                  class="font-display text-bone block py-5 text-[1.75rem] tracking-[-0.02em]"
+                  class="font-display text-cream block py-5 text-[1.75rem] tracking-[-0.02em]"
                   {{on "click" (fn this.setMenu false)}}
                 >
                   {{item.nav}}

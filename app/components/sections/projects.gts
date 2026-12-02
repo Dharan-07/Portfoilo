@@ -1,14 +1,12 @@
 import Component from '@glimmer/component';
+import { service } from '@ember/service';
 import SectionShell from 'dharanish-portfolio/components/section-shell';
 import FrameImage from 'dharanish-portfolio/components/frame-image';
 import StatusBadge from 'dharanish-portfolio/components/status-badge';
 import CaseStudy from 'dharanish-portfolio/components/case-study';
 import { IconArrowUpRight } from 'dharanish-portfolio/components/icons';
 import reveal from 'dharanish-portfolio/modifiers/reveal';
-import {
-  catalogueProjects,
-  featuredProject,
-} from 'dharanish-portfolio/data/projects';
+import type PortfolioDataService from 'dharanish-portfolio/services/portfolio-data';
 import type { FrameLike } from 'dharanish-portfolio/data/gallery';
 
 export interface ProjectsSignature {
@@ -16,8 +14,15 @@ export interface ProjectsSignature {
 }
 
 export default class Projects extends Component<ProjectsSignature> {
-  featured = featuredProject;
-  catalogue = catalogueProjects;
+  @service declare portfolioData: PortfolioDataService;
+
+  get featured() {
+    return this.portfolioData.featuredProject;
+  }
+
+  get catalogue() {
+    return this.portfolioData.catalogueProjects;
+  }
 
   /** The featured still, drawn by the same component as the gallery frames. */
   get featuredFrame(): FrameLike {

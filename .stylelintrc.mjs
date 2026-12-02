@@ -1,5 +1,6 @@
 export default {
   extends: ['stylelint-config-standard'],
+  ignoreFiles: ['tmp/**', 'dist/**', 'node_modules/**'],
   rules: {
     // Tailwind v4 at-rules. stylelint-config-standard does not know them.
     'at-rule-no-unknown': [

@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { on } from '@ember/modifier';
 import { fn } from '@ember/helper';
 import { eq } from 'ember-truth-helpers';
+import { service } from '@ember/service';
 import SectionShell from 'dharanish-portfolio/components/section-shell';
 import FrameImage from 'dharanish-portfolio/components/frame-image';
 import {
@@ -14,12 +15,12 @@ import {
 import reveal from 'dharanish-portfolio/modifiers/reveal';
 import onInsert from 'dharanish-portfolio/modifiers/on-insert';
 import {
-  frames,
   galleryCategories,
   type Aspect,
   type Frame,
   type GalleryCategory,
 } from 'dharanish-portfolio/data/gallery';
+import type PortfolioDataService from 'dharanish-portfolio/services/portfolio-data';
 
 /** Footprints vary per aspect so the grid never settles into a tidy rhythm. */
 const SPAN: Record<Aspect, string> = {
@@ -45,6 +46,7 @@ export interface CreativeSignature {
 }
 
 export default class Creative extends Component<CreativeSignature> {
+  @service declare portfolioData: PortfolioDataService;
   @tracked filter: Filter = 'All';
   @tracked openIndex: number | null = null;
 
@@ -53,10 +55,10 @@ export default class Creative extends Component<CreativeSignature> {
   #dialog?: HTMLDialogElement;
 
   get visible(): Tile[] {
-    const list =
+    const list: Frame[] =
       this.filter === 'All'
-        ? frames
-        : frames.filter((f) => f.category === this.filter);
+        ? this.portfolioData.frames
+        : this.portfolioData.frames.filter((f) => f.category === this.filter);
 
     return list.map((frame, index) => ({
       id: frame.id,
@@ -172,51 +174,60 @@ export default class Creative extends Component<CreativeSignature> {
         <p class="meta">{{this.frameCountLabel}}</p>
       </div>
 
-      {{! Stated plainly: nothing in this grid is finished work yet. }}
       <div data-reveal {{reveal}} class="mb-12">
         <p class="text-micro text-smoke max-w-[62ch]">
-          The grid below is a shot list, not a portfolio — every frame is an
-          empty placeholder waiting on the photograph that belongs in it. Each
-          caption describes what the slot is for.
+          A curated selection of 35mm and medium format frames, cinematography
+          stills, and visual experiments exploring ambient light, geometry, and
+          atmosphere.
         </p>
       </div>
 
-      <ul
-        class="grid grid-cols-2 gap-2.5 [grid-auto-flow:dense] lg:grid-cols-12"
-      >
-        {{#each this.visible key="id" as |tile|}}
-          <li class={{tile.span}}>
-            <button
-              type="button"
-              aria-label={{tile.label}}
-              class="group focus-visible:outline-signal relative block w-full cursor-pointer overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2"
-              {{on "click" (fn this.open tile.index)}}
-            >
-              <FrameImage
-                @frame={{tile.frame}}
-                class="transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]"
-              />
-
-              <span
-                aria-hidden="true"
-                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(5,5,5,0.85)] via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-              ></span>
-              <span
-                class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3 opacity-0 transition-opacity duration-500 group-hover:opacity-100 md:p-4"
+      {{#if this.visible.length}}
+        <ul
+          class="grid grid-cols-2 gap-2.5 [grid-auto-flow:dense] lg:grid-cols-12"
+        >
+          {{#each this.visible key="id" as |tile|}}
+            <li class={{tile.span}}>
+              <button
+                type="button"
+                aria-label={{tile.label}}
+                class="group focus-visible:outline-signal relative block w-full cursor-pointer overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2"
+                {{on "click" (fn this.open tile.index)}}
               >
+                <FrameImage
+                  @frame={{tile.frame}}
+                  class="transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]"
+                />
+
                 <span
-                  class="text-meta text-bone/85 max-w-[22ch] font-mono leading-snug"
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(5,5,5,0.85)] via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                ></span>
+                <span
+                  class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3 opacity-0 transition-opacity duration-500 group-hover:opacity-100 md:p-4"
                 >
-                  {{tile.frame.caption}}
+                  <span
+                    class="text-meta text-bone/85 max-w-[22ch] font-mono leading-snug"
+                  >
+                    {{tile.frame.caption}}
+                  </span>
+                  <span class="text-meta text-signal font-mono tabular-nums">
+                    {{tile.frame.frame}}
+                  </span>
                 </span>
-                <span class="text-meta text-signal font-mono tabular-nums">
-                  {{tile.frame.frame}}
-                </span>
-              </span>
-            </button>
-          </li>
-        {{/each}}
-      </ul>
+              </button>
+            </li>
+          {{/each}}
+        </ul>
+      {{else}}
+        <div
+          class="border border-dashed border-[#142220]/20 bg-white/40 p-12 text-center"
+        >
+          <p class="font-mono text-xs uppercase tracking-wider text-[#5f706e]">
+            No photographs available in this category yet.
+          </p>
+        </div>
+      {{/if}}
 
       {{! A <dialog> is interactive by definition — close/keydown/click are the
           platform's own events for it — but the rule does not know the tag. }}

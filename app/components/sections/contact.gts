@@ -1,7 +1,8 @@
 import Component from '@glimmer/component';
+import { service } from '@ember/service';
 import { IconArrowUpRight } from 'dharanish-portfolio/components/icons';
 import reveal from 'dharanish-portfolio/modifiers/reveal';
-import { site } from 'dharanish-portfolio/data/site';
+import type PortfolioDataService from 'dharanish-portfolio/services/portfolio-data';
 
 type Channel = {
   label: string;
@@ -20,15 +21,32 @@ export interface ContactSignature {
  * bookend the hero's second line.
  */
 export default class Contact extends Component<ContactSignature> {
-  /** Email only appears once VITE_CONTACT_EMAIL is set. */
+  @service declare portfolioData: PortfolioDataService;
+
+  get contactHeading(): string {
+    return (
+      this.portfolioData.site.contactHeading ||
+      'Have something interesting to build?'
+    );
+  }
+
+  get contactNote(): string {
+    return (
+      this.portfolioData.site.contactNote ||
+      'I am looking for backend and systems work, and I am always glad to talk about a hard problem — or about cameras.'
+    );
+  }
+
+  /** Email only appears once email is configured. */
   get channels(): Channel[] {
+    const s = this.portfolioData.site;
     const channels: Channel[] = [];
 
-    if (site.email) {
+    if (s.email) {
       channels.push({
         label: 'Email',
-        value: site.email,
-        href: `mailto:${site.email}`,
+        value: s.email,
+        href: `mailto:${s.email}`,
         external: false,
       });
     }
@@ -36,17 +54,26 @@ export default class Contact extends Component<ContactSignature> {
     channels.push(
       {
         label: 'GitHub',
-        value: site.githubHandle,
-        href: site.github,
+        value: s.githubHandle || 'Dharan-07',
+        href: s.github || 'https://github.com/Dharan-07',
         external: true,
       },
       {
         label: 'LinkedIn',
-        value: site.linkedinHandle,
-        href: site.linkedin,
+        value: s.linkedinHandle || '0702dharanish',
+        href: s.linkedin || 'https://linkedin.com/in/0702dharanish',
         external: true,
       },
     );
+
+    if (s.resumeUrl) {
+      channels.push({
+        label: 'Resume',
+        value: 'CV [PDF]',
+        href: s.resumeUrl,
+        external: true,
+      });
+    }
 
     return channels;
   }
@@ -73,14 +100,13 @@ export default class Contact extends Component<ContactSignature> {
                 id="contact-heading"
                 class="font-editorial text-bone max-w-[20ch] text-[clamp(2.25rem,6vw+0.5rem,5.5rem)] leading-[0.98] tracking-[-0.015em] italic"
               >
-                Have something interesting to build?
+                {{this.contactHeading}}
               </h2>
             </div>
 
             <div data-reveal {{reveal delay=80}}>
               <p class="text-lede text-ash mt-9 max-w-[46ch]">
-                I am looking for backend and systems work, and I am always glad
-                to talk about a hard problem — or about cameras.
+                {{this.contactNote}}
               </p>
             </div>
 

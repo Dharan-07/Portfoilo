@@ -77,3 +77,25 @@ export const IconArrowRight: Icon = <template>
     <path d="m12 5 7 7-7 7" />
   </Svg>
 </template>;
+
+export const IconArrowDown: Icon = <template>
+  <Svg ...attributes>
+    <path d="M12 5v14" />
+    <path d="m19 12-7 7-7-7" />
+  </Svg>
+</template>;
+
+export const IconSparkle: Icon = <template>
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    stroke="none"
+    aria-hidden="true"
+    focusable="false"
+    ...attributes
+  >
+    <path
+      d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z"
+    />
+  </svg>
+</template>;
